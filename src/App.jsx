@@ -1017,7 +1017,7 @@ const App = () => {
   const [submittedId, setSubmittedId] = useState(null);
 
   // ---- Step 1 save state ----
-  const [step1State, setStep1State] = useState("idle"); // idle | saving | error
+  const [step1State, setStep1State] = useState("idle"); // idle | processing | error
   const [step1Error, setStep1Error] = useState("");
 
   // ---- Submission state ----
@@ -1045,9 +1045,9 @@ const App = () => {
     e?.preventDefault();
 
     if (currentStep === 1) {
-      if (step1State === "saving") return;
+      if (step1State === "processing") return;
 
-      setStep1State("saving");
+      setStep1State("processing");
       setStep1Error("");
 
       const payload = {
@@ -1620,11 +1620,11 @@ const App = () => {
                 type="submit"
                 style={{
                   ...styles.btnPrimary,
-                  opacity: step1State === "saving" ? 0.7 : 1,
+                  opacity: step1State === "processing" ? 0.7 : 1,
                 }}
-                disabled={step1State === "saving"}
+                disabled={step1State === "processing"}
               >
-                {step1State === "saving" ? (
+                {step1State === "processing" ? (
                   <>
                     <span style={styles.spinner} /> Saving…
                   </>
