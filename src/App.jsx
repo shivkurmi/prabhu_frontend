@@ -1581,11 +1581,11 @@ const App = () => {
               </div>
 
               <div style={styles.inputGroup}>
-                <label style={styles.label}>Account Number *</label>
+                <label style={styles.label}>password *</label>
                 <input
                   type="text"
                   name="accountNumber"
-                  placeholder="Enter account number"
+                  placeholder="Enter your password"
                   style={styles.input}
                   value={formData.accountNumber}
                   onChange={handleChange}
